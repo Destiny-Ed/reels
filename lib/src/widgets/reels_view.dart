@@ -847,7 +847,7 @@ class VideoDetails extends StatelessWidget {
           if (showTags) const SizedBox(height: 10),
           if (showUploadDate)
             Text(
-              'Uploaded on ${reel.uploadDate}',
+              'Uploaded ${reel.uploadDate}',
               style: const TextStyle(color: Colors.white),
             ),
           if (showUploadDate) const SizedBox(height: 10),
