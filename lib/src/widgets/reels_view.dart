@@ -639,10 +639,8 @@ class VideoPlayerWidget extends StatelessWidget {
       valueListenable: controller,
       builder: (context, value, child) {
         if (value.isInitialized) {
-          final size = value.size;
-          final isPortrait = size.height > size.width;
           return AspectRatio(
-            aspectRatio: isPortrait ? size.width / size.height : size.width / size.height,
+            aspectRatio: value.aspectRatio,
             child: VideoPlayer(controller),
           );
         } else if (value.hasError) {
