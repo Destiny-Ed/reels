@@ -256,6 +256,7 @@ class _ReelsViewState extends State<ReelsView> with TickerProviderStateMixin {
     if (widget.commentSectionBuilder != null) {
       showModalBottomSheet(
         context: context,
+        isScrollControlled: true,
         builder: (context) => widget.commentSectionBuilder!(
             context, widget.reels[_currentPage].id),
       );
