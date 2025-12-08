@@ -187,12 +187,24 @@ class _ReelsViewState extends State<ReelsView> with TickerProviderStateMixin {
     widget.onIndexChanged?.call(page);
 
     // Dispose controllers outside the preload range
+    // for (int i = 0; i < _videoControllers.length; i++) {
+    //   if (i < page - widget.preloadCount || i > page + widget.preloadCount) {
+    //     if (_videoControllers[i] != null) {
+    //       _videoControllers[i]!.dispose();
+    //       _videoControllers[i] = null;
+    //     }
+    //   }
+    // }
+    final int start =
+        (page - widget.preloadCount).clamp(0, widget.reels.length - 1);
+    final int end =
+        (page + widget.preloadCount).clamp(0, widget.reels.length - 1);
+
     for (int i = 0; i < _videoControllers.length; i++) {
-      if (i < page - widget.preloadCount || i > page + widget.preloadCount) {
-        if (_videoControllers[i] != null) {
-          _videoControllers[i]!.dispose();
-          _videoControllers[i] = null;
-        }
+      final outsideRange = i < start || i > end;
+      if (outsideRange && _videoControllers[i] != null) {
+        _videoControllers[i]!.dispose();
+        _videoControllers[i] = null;
       }
     }
 
