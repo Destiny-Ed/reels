@@ -151,7 +151,7 @@ class _ReelsViewState extends State<ReelsView> with TickerProviderStateMixin {
         Tween<double>(begin: 1.0, end: 0.0).animate(_dismissAnimationController)
           ..addStatusListener((status) {
             if (status == AnimationStatus.completed) {
-              Navigator.of(context).pop();
+              // Navigator.of(context).pop();
             }
           });
     _scaleAnimation = Tween<double>(begin: 1.0, end: 0.8)
